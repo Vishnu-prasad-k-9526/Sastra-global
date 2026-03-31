@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  Code2, Users, Globe, Zap, Shield, BarChart3,
+  Code2, Users, Zap, Shield, BarChart3,
   ChevronRight, ArrowUpRight, Menu, X,
-  GraduationCap, Cpu, Network, CheckCircle2, Star,
+  Network, CheckCircle2, Star, Cpu,
 } from "lucide-react";
  
 // ─── CSS keyframe animations injected once into <head> ────────────────────
@@ -22,8 +22,8 @@ const GLOBAL_STYLES = `
     50%       { opacity: 0.3; }
   }
   @keyframes scrollBob {
-    0%, 100% { transform: translateY(0); }
-    50%       { transform: translateY(6px); }
+    1%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(10px); }
   }
   @keyframes barGrow {
     from { height: 0%; }
@@ -128,7 +128,7 @@ function Navbar() {
     return () => window.removeEventListener("scroll", fn);
   }, []);
  
-  const links = ["Services", "About", "Talent", "Contact"];
+  const links = ["Services", "About", "Contact"];
  
   return (
     <header
@@ -155,8 +155,7 @@ function Navbar() {
  
         {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3">
-          <a href="#contact" className="text-sm text-slate-300 hover:text-white transition-colors px-4 py-2 no-underline">Sign In</a>
-          <a
+<a
             href="#contact"
             className="text-sm text-white font-semibold px-4 py-2 rounded-lg no-underline transition-opacity hover:opacity-90"
             style={{ background: "linear-gradient(135deg,#1B3A6B,#2d5096)" }}
@@ -217,29 +216,6 @@ function Hero() {
           <span className="text-xs font-medium tracking-wider uppercase" style={{ color: "#6b9fd4" }}>IT Services &amp; Talent Development</span>
         </div>
  
-        {/* Logo card */}
-        <div className="anim-fadeUp anim-d2 flex justify-center mb-10">
-          <div className="bg-white rounded-2xl px-10 py-5 inline-flex items-center"
-            style={{ boxShadow: "0 0 60px rgba(27,58,107,0.45),0 8px 32px rgba(0,0,0,0.4)" }}>
-            <img
-              src="/logo.png"
-              alt="Shastra Global Services"
-              style={{ height: 88, width: "auto", objectFit: "contain" }}
-              onError={(e) => {
-                e.target.parentElement.innerHTML = `
-                  <div style="display:flex;align-items:center;gap:14px">
-                    <div style="width:60px;height:60px;background:linear-gradient(135deg,#1B3A6B,#2d5096);border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;font-weight:900;font-family:system-ui">S</div>
-                    <div style="text-align:left">
-                      <div style="color:#1B3A6B;font-size:18px;font-weight:800;letter-spacing:-0.02em;font-family:system-ui;line-height:1.1">SHASTRA GLOBAL</div>
-                      <div style="color:#2d5096;font-size:10px;letter-spacing:0.2em;font-family:system-ui;margin-top:3px">SERVICES</div>
-                      <div style="color:#888;font-size:9px;letter-spacing:0.1em;font-family:system-ui;margin-top:3px">nurturing talents with quality</div>
-                    </div>
-                  </div>`;
-              }}
-            />
-          </div>
-        </div>
- 
         {/* Headline */}
         <h1 className="anim-fadeUp anim-d3 text-5xl sm:text-6xl lg:text-[72px] font-bold text-white leading-tight tracking-tight mb-5">
           Powering Growth Through{" "}
@@ -265,11 +241,7 @@ function Hero() {
             style={{ background: "linear-gradient(135deg,#1B3A6B,#2d5096)", boxShadow: "0 0 28px rgba(27,58,107,0.5)" }}>
             Explore Services <ChevronRight size={16} />
           </a>
-          <a href="#talent"
-            className="flex items-center gap-2 text-slate-200 hover:text-white font-medium px-7 py-3.5 rounded-xl no-underline transition-colors"
-            style={{ border: "1px solid rgba(255,255,255,0.12)", background: "rgba(255,255,255,0.03)" }}>
-            Talent Programs <ArrowUpRight size={15} />
-          </a>
+ 
         </div>
  
         {/* Trust bar */}
@@ -286,7 +258,7 @@ function Hero() {
       {/* Scroll cue */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1.5">
         <span className="text-slate-600 text-xs tracking-widest uppercase">Scroll</span>
-        <div className="scroll-bob w-px h-8 bg-gradient-to-b from-slate-600 to-transparent" />
+        {/* <div className="scroll-bob w-px h-8 bg-gradient-to-b from-slate-600 to-transparent" /> */}
       </div>
     </section>
   );
@@ -319,12 +291,11 @@ function Stats() {
 // ─── Services ──────────────────────────────────────────────────────────────
  
 const SERVICES = [
-  { icon: Code2,         title: "Software Development",   desc: "End-to-end engineering from architecture to deployment, built to scale.", wide: true },
-  { icon: GraduationCap, title: "Talent Development",     desc: "Upskilling programs, mentorship, and certification tracks for IT roles." },
-  { icon: Network,       title: "IT Infrastructure",      desc: "Cloud migration, DevOps automation, and enterprise network architecture." },
-  { icon: Users,         title: "IT Staffing",            desc: "Vetted tech professionals — contract, permanent, and executive search." },
-  { icon: Shield,        title: "Cybersecurity",          desc: "Threat intelligence, compliance advisory, and security architecture." },
-  { icon: BarChart3,     title: "Digital Transformation", desc: "Strategy consulting to modernize workflows and digital products.", wide: true },
+  { icon: Code2,    title: "Software Development",   desc: "End-to-end engineering from architecture to deployment, built to scale.", wide: true },
+  { icon: Network,  title: "IT Infrastructure",      desc: "Cloud migration, DevOps automation, and enterprise network architecture." },
+  { icon: Users,    title: "IT Staffing",            desc: "Vetted tech professionals — contract, permanent, and executive search." },
+  { icon: Shield,   title: "Cybersecurity",          desc: "Threat intelligence, compliance advisory, and security architecture." },
+  { icon: BarChart3,title: "Digital Transformation", desc: "Strategy consulting to modernize workflows and digital products.", wide: true },
 ];
  
 function ServiceCard({ icon: Icon, title, desc, wide, delay }) {
@@ -351,7 +322,7 @@ function ServiceCard({ icon: Icon, title, desc, wide, delay }) {
  
 function Services() {
   const hRef = useReveal();
-  const delays = ["reveal-d1", "reveal-d2", "reveal-d3", "reveal-d4", "reveal-d1", "reveal-d2"];
+  const delays = ["reveal-d1", "reveal-d2", "reveal-d3", "reveal-d4", "reveal-d1"];
   return (
     <section id="services" className="bg-slate-950 py-24 px-6">
       <div className="max-w-7xl mx-auto">
@@ -375,7 +346,6 @@ function Services() {
 const PILLARS = [
   { icon: Cpu,  label: "Technical Mastery", text: "Hands-on labs, real projects, industry tooling" },
   { icon: Star, label: "Mentorship First",  text: "1:1 coaching from senior engineers" },
-  { icon: Globe,label: "Global Placement",  text: "Opportunities in 15+ countries" },
   { icon: Zap,  label: "Rapid Upskilling",  text: "Intensive cohorts for fast progression" },
 ];
  
@@ -555,38 +525,93 @@ function Contact() {
 // ─── Footer ────────────────────────────────────────────────────────────────
  
 const FOOTER_LINKS = {
-  Company:   ["About", "Careers", "Blog", "Press"],
-  Services:  ["IT Solutions", "Talent Programs", "Staffing", "Consulting"],
-  Resources: ["Case Studies", "Documentation", "Support", "Legal"],
+  Company:  ["About", "Careers", "Blog", "Press"],
+  Services: ["IT Solutions", "Staffing", "Consulting"],
 };
  
 function Footer() {
   return (
     <footer className="bg-[#060a0f] pt-14 pb-8 px-6" style={{ borderTop: "1px solid rgba(27,58,107,0.25)" }}>
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
-          <div className="col-span-2 md:col-span-1">
+ 
+        {/* 4-col grid: Brand | Contact Us | Company | Services */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+ 
+          {/* Brand */}
+          <div>
             <div className="mb-4"><ShastraLogo small /></div>
-            <p className="text-slate-500 text-sm leading-relaxed" style={{ maxWidth: 180 }}>Nurturing Talents with Quality — globally.</p>
+            <p className="text-slate-500 text-sm leading-relaxed" style={{ maxWidth: 190 }}>
+              Quality IT solutions and talent expertise — delivered with precision and care.
+            </p>
           </div>
-          {Object.entries(FOOTER_LINKS).map(([group, items]) => (
-            <div key={group}>
-              <h4 className="text-white text-xs font-semibold tracking-wider uppercase mb-4">{group}</h4>
-              <ul className="space-y-2.5 list-none m-0 p-0">
-                {items.map(item => (
-                  <li key={item}>
-                    <a href="#" className="text-slate-500 text-sm no-underline transition-colors hover:text-slate-300"
-                      onMouseEnter={e => e.currentTarget.style.color="#6b9fd4"}
-                      onMouseLeave={e => e.currentTarget.style.color="#64748b"}>
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+ 
+          {/* Contact Us — values only, no label prefixes */}
+          <div>
+            <h4 className="text-white text-xs font-semibold tracking-wider uppercase mb-4">Contact Us</h4>
+            <ul className="space-y-3 list-none m-0 p-0">
+              <li>
+                <a href="mailto:info@shastraglobal.com"
+                  className="text-slate-400 text-sm no-underline transition-colors block"
+                  onMouseEnter={e => e.currentTarget.style.color="#6b9fd4"}
+                  onMouseLeave={e => e.currentTarget.style.color="#94a3b8"}>
+                  info@shastraglobal.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:7397149023"
+                  className="text-slate-400 text-sm no-underline transition-colors block"
+                  onMouseEnter={e => e.currentTarget.style.color="#6b9fd4"}
+                  onMouseLeave={e => e.currentTarget.style.color="#94a3b8"}>
+                  7397149023
+                </a>
+              </li>
+              <li>
+                <address className="text-slate-400 text-sm not-italic leading-relaxed">
+                  13/1905, Kizhakke Kuzhiyanamparamba,<br />
+                  Malaparamba, Kozhikode,<br />
+                  Kerala 673009
+                </address>
+              </li>
+            </ul>
+          </div>
+ 
+          {/* Company */}
+          <div>
+            <h4 className="text-white text-xs font-semibold tracking-wider uppercase mb-4">Company</h4>
+            <ul className="space-y-2.5 list-none m-0 p-0">
+              {["About", "Careers", "Blog", "Press"].map(item => (
+                <li key={item}>
+                  <a href="#" className="text-slate-500 text-sm no-underline transition-colors"
+                    onMouseEnter={e => e.currentTarget.style.color="#6b9fd4"}
+                    onMouseLeave={e => e.currentTarget.style.color="#64748b"}>
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+ 
+          {/* Services */}
+          <div>
+            <h4 className="text-white text-xs font-semibold tracking-wider uppercase mb-4">Services</h4>
+            <ul className="space-y-2.5 list-none m-0 p-0">
+              {["IT Solutions", "Staffing", "Consulting"].map(item => (
+                <li key={item}>
+                  <a href="#" className="text-slate-500 text-sm no-underline transition-colors"
+                    onMouseEnter={e => e.currentTarget.style.color="#6b9fd4"}
+                    onMouseLeave={e => e.currentTarget.style.color="#64748b"}>
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+ 
         </div>
-        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4" style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
+ 
+        {/* Bottom bar */}
+        <div className="pt-7 flex flex-col sm:flex-row items-center justify-between gap-4"
+          style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}>
           <p className="text-slate-600 text-sm">© 2025 Shastra Global Services. All rights reserved.</p>
           <div className="flex items-center gap-5">
             {["Privacy Policy", "Terms", "Cookies"].map(item => (
@@ -594,6 +619,7 @@ function Footer() {
             ))}
           </div>
         </div>
+ 
       </div>
     </footer>
   );
@@ -618,4 +644,3 @@ export default function App() {
     </div>
   );
 }
- 
